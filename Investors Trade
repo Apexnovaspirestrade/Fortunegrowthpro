@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apexnovaspire Investors Trade</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #333;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      width: 500px;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+    h1 {
+      color: #2a5298;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #0f2027;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 12px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      background: #2a5298;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1e3c72;
+    }
+    .error {
+      color: #d9534f;
+      margin-top: 10px;
+    }
+    .details {
+      margin-top: 20px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .details strong {
+      color: #2a5298;
+    }
+    .note {
+      margin-top: 25px;
+      font-style: italic;
+      color: #666;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- Code Entry Screen -->
+  <div class="card" id="codeSection">
+    <h1>Apexnovaspire Investors Trade</h1>
+    <p>Hi George, please insert the secure code to view your withdrawal process.</p>
+    <input type="text" id="codeInput" placeholder="Enter your code">
+    <br>
+    <button onclick="checkCode()">Submit</button>
+    <p id="error" class="error"></p>
+  </div>
+
+  <!-- Withdrawal Screen -->
+  <div class="card" id="withdrawalSection" style="display:none;">
+    <h2>Payout Details</h2>
+    <div class="details">
+      <p><strong>Withdrawal Amount:</strong> $4,860</p>
+      <p><strong>Destination Wallet:</strong> TL5hNsKsygtM8W3Cdc7YgE1g9KSson9mjZ</p>
+      <p><strong>Tax Advisory:</strong> Under Ghana tax law, you are obligated to pay the applicable tax related to the incoming transfer. Payment must be made directly to the designated account provided by the relevant authority.</p>
+      <p><strong>Payment Reference:</strong> TWZN1UEUJP9GU5402SZQ FI577MZPB74FDC</p>
+      <p><strong>Tax Amount Due:</strong> $179</p>
+    </div>
+    <p class="note">Please make sure your payment is completed no later than 18 hours to avoid penalties or additional fees.</p>
+  </div>
+
+  <script>
+    const correctCode = "fgh397xde4T";
+
+    function checkCode() {
+      const userCode = document.getElementById("codeInput").value.trim();
+      if (userCode === correctCode) {
+        document.getElementById("codeSection").style.display = "none";
+        document.getElementById("withdrawalSection").style.display = "block";
+      } else {
+        document.getElementById("error").innerText = "Invalid code. Please try again.";
+      }
+    }
+  </script>
+</body>
+</html>
